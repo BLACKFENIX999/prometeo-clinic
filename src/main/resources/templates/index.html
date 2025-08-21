@@ -1,0 +1,1631 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prometeo Clinic - Sistema Integral</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #1a73e8;
+            --light: #ecf0f1;
+            --success: #2ecc71;
+            --warning: #f39c12;
+            --danger: #e74c3c;
+            --dark: #2c3e50;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4efe9 100%);
+            min-height: 100vh;
+            color: var(--dark);
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            padding: 20px 0;
+            margin-bottom: 30px;
+        }
+        
+        h1 {
+            color: var(--primary);
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .clinic-subtitle {
+            color: var(--accent);
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+        }
+        
+        .nav-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+            justify-content: center;
+        }
+        
+        .nav-tab {
+            padding: 12px 20px;
+            background: white;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .nav-tab:hover {
+            background: var(--secondary);
+            color: white;
+        }
+        
+        .nav-tab.active {
+            background: var(--secondary);
+            color: white;
+        }
+        
+        .module {
+            display: none;
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+        
+        .module.active {
+            display: block;
+        }
+        
+        .module-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--secondary);
+        }
+        
+        .module-header h2 {
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+        
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            background: var(--secondary);
+            color: white;
+            padding: 10px 16px;
+            border-radius: 6px;
+            text-decoration: none;
+            transition: all 0.3s;
+            font-weight: 500;
+            cursor: pointer;
+            border: none;
+            gap: 8px;
+        }
+        
+        .btn:hover {
+            background: var(--primary);
+            transform: translateY(-2px);
+        }
+        
+        .btn-danger {
+            background: var(--danger);
+        }
+        
+        .btn-success {
+            background: var(--success);
+        }
+        
+        .search-box {
+            margin-bottom: 20px;
+            display: flex;
+            gap: 10px;
+        }
+        
+        .search-box input {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+        
+        table th, table td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        table th {
+            background-color: #f8f9fa;
+            font-weight: 600;
+        }
+        
+        table tr:hover {
+            background-color: #f8f9fa;
+        }
+        
+        .action-btn {
+            background: none;
+            border: none;
+            color: var(--secondary);
+            cursor: pointer;
+            margin-right: 10px;
+        }
+        
+        .action-btn:hover {
+            color: var(--primary);
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 25px;
+            color: #7f8c8d;
+            border-top: 1px solid #ddd;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+        }
+        
+        .tech {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .tech-item {
+            background: #e8f4fc;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .stat-card {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--secondary);
+        }
+        
+        .stat-label {
+            color: #7f8c8d;
+            font-size: 0.9rem;
+        }
+        
+        .info-box {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 4px solid var(--secondary);
+        }
+        
+        .info-box h4 {
+            margin: 0 0 10px 0;
+            color: var(--primary);
+        }
+        
+        .info-item {
+            display: flex;
+            margin-bottom: 5px;
+        }
+        
+        .info-label {
+            font-weight: 600;
+            min-width: 120px;
+        }
+        
+        @media (max-width: 768px) {
+            .nav-tabs {
+                flex-direction: column;
+            }
+            
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .search-box {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-hospital"></i> Prometeo Clinic</h1>
+            <p class="clinic-subtitle">Sistema de Gestión Médica Integral</p>
+        </header>
+        
+        <div class="nav-tabs">
+            <div class="nav-tab active" data-module="dashboard">
+                <i class="fas fa-tachometer-alt"></i> Dashboard
+            </div>
+            <div class="nav-tab" data-module="patients">
+                <i class="fas fa-user-injured"></i> Pacientes
+            </div>
+            <div class="nav-tab" data-module="doctors">
+                <i class="fas fa-user-md"></i> Médicos
+            </div>
+            <div class="nav-tab" data-module="nurses">
+                <i class="fas fa-user-nurse"></i> Enfermeras
+            </div>
+            <div class="nav-tab" data-module="appointments">
+                <i class="fas fa-calendar-check"></i> Citas
+            </div>
+            <div class="nav-tab" data-module="clinical-history">
+                <i class="fas fa-file-medical"></i> Historias Clínicas
+            </div>
+        </div>
+        
+        <!-- Dashboard -->
+        <div id="dashboard" class="module active">
+            <div class="module-header">
+                <h2><i class="fas fa-tachometer-alt"></i> Dashboard</h2>
+            </div>
+            
+            <div class="stats-container">
+                <div class="stat-card">
+                    <div class="stat-number" id="totalPatients">2</div>
+                    <div class="stat-label">Pacientes</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="totalDoctors">2</div>
+                    <div class="stat-label">Médicos</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="totalNurses">2</div>
+                    <div class="stat-label">Enfermeras</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="totalClinicalHistory">2</div>
+                    <div class="stat-label">Historias Clínicas</div>
+                </div>
+            </div>
+            
+            <div class="info-box">
+                <h4>Resumen del Sistema</h4>
+                <p>Bienvenido al Sistema de Gestión Médica Integral de Prometeo Clinic. Desde aquí puedes acceder a todos los módulos del sistema.</p>
+            </div>
+        </div>
+        
+        <!-- Módulo de Pacientes -->
+        <div id="patients" class="module">
+            <div class="module-header">
+                <h2><i class="fas fa-user-injured"></i> Gestión de Pacientes</h2>
+                <button class="btn" onclick="showPatientForm()">
+                    <i class="fas fa-plus"></i> Nuevo Paciente
+                </button>
+            </div>
+            
+            <div id="patientForm" style="display: none;">
+                <h3>Registrar Nuevo Paciente</h3>
+                <form id="addPatientForm">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="patientName">Nombre completo *</label>
+                            <input type="text" id="patientName" name="patientName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="patientDocument">Número de documento *</label>
+                            <input type="text" id="patientDocument" name="patientDocument" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="patientEmail">Email *</label>
+                            <input type="email" id="patientEmail" name="patientEmail" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="patientPhone">Teléfono de contacto *</label>
+                            <input type="tel" id="patientPhone" name="patientPhone" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="patientAddress">Dirección *</label>
+                            <input type="text" id="patientAddress" name="patientAddress" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="patientStratum">Estrato *</label>
+                            <select id="patientStratum" name="patientStratum" required>
+                                <option value="">Seleccione estrato</option>
+                                <option value="1">1</option>
+                                <option value="2">2</option>
+                                <option value="3">3</option>
+                                <option value="4">4</option>
+                                <option value="5">5</option>
+                                <option value="6">6</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div>
+                        <button type="submit" class="btn btn-success">
+                            <i class="fas fa-save"></i> Guardar Paciente
+                        </button>
+                        <button type="button" class="btn btn-danger" onclick="hidePatientForm()">
+                            <i class="fas fa-times"></i> Cancelar
+                        </button>
+                    </div>
+                </form>
+            </div>
+            
+            <div class="search-box">
+                <input type="text" id="searchPatient" placeholder="Buscar por nombre, documento o email...">
+                <button class="btn" onclick="searchPatients()">
+                    <i class="fas fa-search"></i> Buscar
+                </button>
+            </div>
+            
+            <table id="patientsTable">
+                <thead>
+                    <tr>
+                        <th>Nombre</th>
+                        <th>Documento</th>
+                        <th>Email</th>
+                        <th>Teléfono</th>
+                        <th>Estrato</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Los datos se cargarán dinámicamente -->
+                </tbody>
+            </table>
+        </div>
+        
+        <!-- Módulo de Médicos -->
+        <div id="doctors" class="module">
+            <div class="module-header">
+                <h2><i class="fas fa-user-md"></i> Gestión de Médicos</h2>
+                <button class="btn" onclick="showDoctorForm()">
+                    <i class="fas fa-plus"></i> Nuevo Médico
+                </button>
+            </div>
+            
+            <div id="doctorForm" style="display: none;">
+                <h3>Registrar Nuevo Médico</h3>
+                <form id="addDoctorForm">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="doctorName">Nombre completo *</label>
+                            <input type="text" id="doctorName" name="doctorName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="doctorDocument">Número de documento *</label>
+                            <input type="text" id="doctorDocument" name="doctorDocument" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="doctorSpecialty">Especialidad *</label>
+                            <select id="doctorSpecialty" name="doctorSpecialty" required>
+                                <option value="">Seleccione especialidad</option>
+                                <option value="Cardiología">Cardiología</option>
+                                <option value="Pediatría">Pediatría</option>
+                                <option value="Dermatología">Dermatología</option>
+                                <option value="Ginecología">Ginecología</option>
+                                <option value="Oftalmología">Oftalmología</option>
+                                <option value="Ortopedia">Ortopedia</option>
+                                <option value="Neurología">Neurología</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="doctorCode">Código *</label>
+                            <input type="text" id="doctorCode" name="doctorCode" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="doctorEmail">Email *</label>
+                            <input type="email" id="doctorEmail" name="doctorEmail" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="doctorPhone">Teléfono</label>
+                            <input type="tel" id="doctorPhone" name="doctorPhone">
+                        </div>
+                    </div>
+                    <div>
+                        <button type="submit" class="btn btn-success">
+                            <i class="fas fa-save"></i> Guardar Médico
+                        </button>
+                        <button type="button" class="btn btn-danger" onclick="hideDoctorForm()">
+                            <i class="fas fa-times"></i> Cancelar
+                        </button>
+                    </div>
+                </form>
+            </div>
+            
+            <div class="search-box">
+                <input type="text" id="searchDoctor" placeholder="Buscar por nombre, documento o especialidad...">
+                <button class="btn" onclick="searchDoctors()">
+                    <i class="fas fa-search"></i> Buscar
+                </button>
+            </div>
+            
+            <table id="doctorsTable">
+                <thead>
+                    <tr>
+                        <th>Nombre</th>
+                        <th>Documento</th>
+                        <th>Especialidad</th>
+                        <th>Código</th>
+                        <th>Email</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Los datos se cargarán dinámicamente -->
+                </tbody>
+            </table>
+        </div>
+        
+        <!-- Módulo de Enfermeras -->
+        <div id="nurses" class="module">
+            <div class="module-header">
+                <h2><i class="fas fa-user-nurse"></i> Gestión de Enfermeras</h2>
+                <button class="btn" onclick="showNurseForm()">
+                    <i class="fas fa-plus"></i> Nueva Enfermera
+                </button>
+            </div>
+            
+            <div id="nurseForm" style="display: none;">
+                <h3>Registrar Nueva Enfermera</h3>
+                <form id="addNurseForm">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="nurseName">Nombre completo *</label>
+                            <input type="text" id="nurseName" name="nurseName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="nurseDocument">Número de documento *</label>
+                            <input type="text" id="nurseDocument" name="nurseDocument" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="nurseCode">Código *</label>
+                            <input type="text" id="nurseCode" name="nurseCode" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="nurseEmail">Email *</label>
+                            <input type="email" id="nurseEmail" name="nurseEmail" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="nursePhone">Teléfono</label>
+                            <input type="tel" id="nursePhone" name="nursePhone">
+                        </div>
+                        <div class="form-group">
+                            <label for="nurseShift">Turno *</label>
+                            <select id="nurseShift" name="nurseShift" required>
+                                <option value="">Seleccione turno</option>
+                                <option value="Mañana">Mañana</option>
+                                <option value="Tarde">Tarde</option>
+                                <option value="Noche">Noche</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div>
+                        <button type="submit" class="btn btn-success">
+                            <i class="fas fa-save"></i> Guardar Enfermera
+                        </button>
+                        <button type="button" class="btn btn-danger" onclick="hideNurseForm()">
+                            <i class="fas fa-times"></i> Cancelar
+                        </button>
+                    </div>
+                </form>
+            </div>
+            
+            <div class="search-box">
+                <input type="text" id="searchNurse" placeholder="Buscar por nombre, documento o código...">
+                <button class="btn" onclick="searchNurses()">
+                    <i class="fas fa-search"></i> Buscar
+                </button>
+            </div>
+            
+            <table id="nursesTable">
+                <thead>
+                    <tr>
+                        <th>Nombre</th>
+                        <th>Documento</th>
+                        <th>Código</th>
+                        <th>Email</th>
+                        <th>Turno</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Los datos se cargarán dinámicamente -->
+                </tbody>
+            </table>
+        </div>
+        
+        <!-- Módulo de Citas -->
+        <div id="appointments" class="module">
+            <div class="module-header">
+                <h2><i class="fas fa-calendar-check"></i> Gestión de Citas</h2>
+                <button class="btn" onclick="showAppointmentForm()">
+                    <i class="fas fa-plus"></i> Nueva Cita
+                </button>
+            </div>
+            
+            <div id="appointmentForm" style="display: none;">
+                <h3>Programar Nueva Cita</h3>
+                <form id="addAppointmentForm">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="patientDocumentSearch">Documento del Paciente *</label>
+                            <input type="text" id="patientDocumentSearch" name="patientDocumentSearch" required 
+                                   onblur="loadPatientData()">
+                            <small>Ingrese el documento y luego presione Tab para cargar los datos</small>
+                        </div>
+                    </div>
+                    
+                    <div id="patientInfo" class="info-box" style="display: none;">
+                        <h4>Datos del Paciente</h4>
+                        <div class="info-item">
+                            <span class="info-label">Nombre:</span>
+                            <span id="patientInfoName"></span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Email:</span>
+                            <span id="patientInfoEmail"></span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Teléfono:</span>
+                            <span id="patientInfoPhone"></span>
+                        </div>
+                    </div>
+                    
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="doctorCodeSearch">Código del Médico *</label>
+                            <input type="text" id="doctorCodeSearch" name="doctorCodeSearch" required 
+                                   onblur="loadDoctorData()">
+                            <small>Ingrese el código y luego presione Tab para cargar los datos</small>
+                        </div>
+                    </div>
+                    
+                    <div id="doctorInfo" class="info-box" style="display: none;">
+                        <h4>Datos del Médico</h4>
+                        <div class="info-item">
+                            <span class="info-label">Nombre:</span>
+                            <span id="doctorInfoName"></span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Especialidad:</span>
+                            <span id="doctorInfoSpecialty"></span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Email:</span>
+                            <span id="doctorInfoEmail"></span>
+                        </div>
+                    </div>
+                    
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="appointmentDate">Fecha *</label>
+                            <input type="date" id="appointmentDate" name="appointmentDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="appointmentTime">Hora *</label>
+                            <input type="time" id="appointmentTime" name="appointmentTime" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="appointmentLocation">Sede *</label>
+                            <select id="appointmentLocation" name="appointmentLocation" required>
+                                <option value="">Seleccione una sede</option>
+                                <option value="Sede Principal">Sede Principal - Calle 100 #25-30</option>
+                                <option value="Sede Norte">Sede Norte - Av. Norte #45-67</option>
+                                <option value="Sede Sur">Sede Sur - Carrera 50 #80-12</option>
+                                <option value="Sede Centro">Sede Centro - Calle 72 #10-45</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="appointmentReason">Motivo de la consulta</label>
+                            <textarea id="appointmentReason" name="appointmentReason" rows="3"></textarea>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <button type="submit" class="btn btn-success">
+                            <i class="fas fa-save"></i> Programar Cita
+                        </button>
+                        <button type="button" class="btn btn-danger" onclick="hideAppointmentForm()">
+                            <i class="fas fa-times"></i> Cancelar
+                        </button>
+                    </div>
+                </form>
+            </div>
+            
+            <div class="search-box">
+                <input type="text" id="searchAppointment" placeholder="Buscar por paciente, médico o fecha...">
+                <button class="btn" onclick="searchAppointments()">
+                    <i class="fas fa-search"></i> Buscar
+                </button>
+            </div>
+            
+            <table id="appointmentsTable">
+                <thead>
+                    <tr>
+                        <th>Fecha</th>
+                        <th>Hora</th>
+                        <th>Paciente</th>
+                        <th>Médico</th>
+                        <th>Especialidad</th>
+                        <th>Sede</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Los datos se cargarán dinámicamente -->
+                </tbody>
+            </table>
+        </div>
+        
+        <!-- Módulo de Historias Clínicas -->
+        <div id="clinical-history" class="module">
+            <div class="module-header">
+                <h2><i class="fas fa-file-medical"></i> Gestión de Historias Clínicas</h2>
+                <button class="btn" onclick="showClinicalHistoryForm()">
+                    <i class="fas fa-plus"></i> Nueva Historia
+                </button>
+            </div>
+            
+            <div id="clinicalHistoryForm" style="display: none;">
+                <h3>Crear Nueva Historia Clínica</h3>
+                <form id="addClinicalHistoryForm">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="historyPatientDocument">Documento del Paciente *</label>
+                            <input type="text" id="historyPatientDocument" name="historyPatientDocument" required 
+                                   onblur="loadHistoryPatientData()">
+                            <small>Ingrese el documento y luego presione Tab para cargar los datos</small>
+                        </div>
+                    </div>
+                    
+                    <div id="historyPatientInfo" class="info-box" style="display: none;">
+                        <h4>Datos del Paciente</h4>
+                        <div class="info-item">
+                            <span class="info-label">Nombre:</span>
+                            <span id="historyPatientInfoName"></span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Edad:</span>
+                            <span id="historyPatientInfoAge"></span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Estrato:</span>
+                            <span id="historyPatientInfoStratum"></span>
+                        </div>
+                    </div>
+                    
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="historyDate">Fecha de consulta *</label>
+                            <input type="date" id="historyDate" name="historyDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="historyDoctor">Médico tratante *</label>
+                            <select id="historyDoctor" name="historyDoctor" required>
+                                <option value="">Seleccione un médico</option>
+                                <!-- Se llenará dinámicamente -->
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="historyReason">Motivo de consulta *</label>
+                            <input type="text" id="historyReason" name="historyReason" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="historyDiagnosis">Diagnóstico *</label>
+                            <textarea id="historyDiagnosis" name="historyDiagnosis" rows="3" required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="historyTreatment">Tratamiento</label>
+                            <textarea id="historyTreatment" name="historyTreatment" rows="3"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="historyObservations">Observaciones</label>
+                            <textarea id="historyObservations" name="historyObservations" rows="3"></textarea>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <button type="submit" class="btn btn-success">
+                            <i class="fas fa-save"></i> Guardar Historia
+                        </button>
+                        <button type="button" class="btn btn-danger" onclick="hideClinicalHistoryForm()">
+                            <i class="fas fa-times"></i> Cancelar
+                        </button>
+                    </div>
+                </form>
+            </div>
+            
+            <div class="search-box">
+                <input type="text" id="searchClinicalHistory" placeholder="Buscar por paciente, médico o diagnóstico...">
+                <button class="btn" onclick="searchClinicalHistory()">
+                    <i class="fas fa-search"></i> Buscar
+                </button>
+            </div>
+            
+            <table id="clinicalHistoryTable">
+                <thead>
+                    <tr>
+                        <th>Fecha</th>
+                        <th>Paciente</th>
+                        <th>Médico</th>
+                        <th>Motivo</th>
+                        <th>Diagnóstico</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Los datos se cargarán dinámicamente -->
+                </tbody>
+            </table>
+        </div>
+        
+        <footer>
+            <p>Prometeo Clinic - Sistema de Gestión Médica Integral</p>
+            <p>Fecha del servidor: <span id="fecha">20/03/2025, 14:32</span></p>
+            <p>Creado por: Angelo Casallas/Diseño e Implementación de Software</p>
+            <div class="tech">
+                <span class="tech-item"><i class="fas fa-leaf"></i> Spring Boot</span>
+                <span class="tech-item"><i class="fab fa-java"></i> Java 8</span>
+                <span class="tech-item"><i class="fas fa-database"></i> MySQL</span>
+                <span class="tech-item"><i class="fas fa-server"></i> Tomcat</span>
+                <span class="tech-item"><i class="fas fa-code"></i> Thymeleaf</span>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // Datos de ejemplo
+        let patients = [
+            { 
+                id: 1,
+                name: "Juan Pérez", 
+                document: "12345678", 
+                email: "juan@email.com", 
+                phone: "3001234567", 
+                address: "Calle 123 #45-67", 
+                stratum: "3",
+                birthDate: "1985-05-15"
+            },
+            { 
+                id: 2,
+                name: "María García", 
+                document: "87654321", 
+                email: "maria@email.com", 
+                phone: "3109876543", 
+                address: "Av. Principal #98-76", 
+                stratum: "4",
+                birthDate: "1990-08-22"
+            }
+        ];
+        
+        let doctors = [
+            { 
+                id: 1,
+                name: "Dr. Carlos Rodríguez", 
+                document: "28987654", 
+                specialty: "Cardiología", 
+                code: "DOC-001", 
+                email: "crodriguez@clinica.com", 
+                phone: "11-3456-7890" 
+            },
+            { 
+                id: 2,
+                name: "Dra. María López", 
+                document: "30123456", 
+                specialty: "Pediatría", 
+                code: "DOC-002", 
+                email: "mlopez@clinica.com", 
+                phone: "11-4567-8901" 
+            }
+        ];
+        
+        let nurses = [
+            { 
+                id: 1,
+                name: "Enf. Laura Martínez", 
+                document: "23456789", 
+                code: "ENF-001", 
+                email: "lmartinez@clinica.com", 
+                phone: "11-5678-9012",
+                shift: "Mañana"
+            },
+            { 
+                id: 2,
+                name: "Enf. Roberto Sánchez", 
+                document: "34567890", 
+                code: "ENF-002", 
+                email: "rsanchez@clinica.com", 
+                phone: "11-6789-0123",
+                shift: "Tarde"
+            }
+        ];
+        
+        let appointments = [
+            {
+                id: 1,
+                patientId: 1,
+                doctorId: 1,
+                date: "2023-10-15",
+                time: "10:00",
+                location: "Sede Principal",
+                reason: "Control cardíaco"
+            },
+            {
+                id: 2,
+                patientId: 2,
+                doctorId: 2,
+                date: "2023-10-16",
+                time: "11:30",
+                location: "Sede Norte",
+                reason: "Consulta pediátrica"
+            }
+        ];
+        
+        let clinicalHistories = [
+            {
+                id: 1,
+                patientId: 1,
+                doctorId: 1,
+                date: "2023-10-15",
+                reason: "Control cardíaco",
+                diagnosis: "Hipertensión arterial controlada",
+                treatment: "Continuar con medicación actual, control en 3 meses",
+                observations: "Paciente estable, presión arterial 120/80"
+            },
+            {
+                id: 2,
+                patientId: 2,
+                doctorId: 2,
+                date: "2023-10-16",
+                reason: "Consulta pediátrica",
+                diagnosis: "Control de crecimiento y desarrollo normal",
+                treatment: "Vacunación al día, próxima cita en 6 meses",
+                observations: "Niña saludable, percentiles de crecimiento normales"
+            }
+        ];
+        
+        // Navegación entre módulos
+        document.querySelectorAll('.nav-tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+                document.querySelectorAll('.module').forEach(m => m.classList.remove('active'));
+                
+                this.classList.add('active');
+                const moduleId = this.getAttribute('data-module');
+                document.getElementById(moduleId).classList.add('active');
+            });
+        });
+        
+        // Funciones para mostrar/ocultar formularios
+        function showPatientForm() {
+            document.getElementById('patientForm').style.display = 'block';
+        }
+        
+        function hidePatientForm() {
+            document.getElementById('patientForm').style.display = 'none';
+            document.getElementById('addPatientForm').reset();
+        }
+        
+        function showDoctorForm() {
+            document.getElementById('doctorForm').style.display = 'block';
+        }
+        
+        function hideDoctorForm() {
+            document.getElementById('doctorForm').style.display = 'none';
+            document.getElementById('addDoctorForm').reset();
+        }
+        
+        function showNurseForm() {
+            document.getElementById('nurseForm').style.display = 'block';
+        }
+        
+        function hideNurseForm() {
+            document.getElementById('nurseForm').style.display = 'none';
+            document.getElementById('addNurseForm').reset();
+        }
+        
+        function showAppointmentForm() {
+            document.getElementById('appointmentForm').style.display = 'block';
+        }
+        
+        function hideAppointmentForm() {
+            document.getElementById('appointmentForm').style.display = 'none';
+            document.getElementById('addAppointmentForm').reset();
+            document.getElementById('patientInfo').style.display = 'none';
+            document.getElementById('doctorInfo').style.display = 'none';
+        }
+        
+        function showClinicalHistoryForm() {
+            document.getElementById('clinicalHistoryForm').style.display = 'block';
+            // Llenar select de médicos
+            const doctorSelect = document.getElementById('historyDoctor');
+            doctorSelect.innerHTML = '<option value="">Seleccione un médico</option>';
+            doctors.forEach(doctor => {
+                const option = document.createElement('option');
+                option.value = doctor.id;
+                option.textContent = `${doctor.name} - ${doctor.specialty}`;
+                doctorSelect.appendChild(option);
+            });
+        }
+        
+        function hideClinicalHistoryForm() {
+            document.getElementById('clinicalHistoryForm').style.display = 'none';
+            document.getElementById('addClinicalHistoryForm').reset();
+            document.getElementById('historyPatientInfo').style.display = 'none';
+        }
+        
+        // Cargar datos del paciente al ingresar documento
+        function loadPatientData() {
+            const documentNumber = document.getElementById('patientDocumentSearch').value;
+            const patient = patients.find(p => p.document === documentNumber);
+            
+            if (patient) {
+                document.getElementById('patientInfoName').textContent = patient.name;
+                document.getElementById('patientInfoEmail').textContent = patient.email;
+                document.getElementById('patientInfoPhone').textContent = patient.phone;
+                document.getElementById('patientInfo').style.display = 'block';
+            } else {
+                alert('Paciente no encontrado. Verifique el número de documento.');
+                document.getElementById('patientInfo').style.display = 'none';
+            }
+        }
+        
+        // Cargar datos del paciente para historia clínica
+        function loadHistoryPatientData() {
+            const documentNumber = document.getElementById('historyPatientDocument').value;
+            const patient = patients.find(p => p.document === documentNumber);
+            
+            if (patient) {
+                // Calcular edad a partir de la fecha de nacimiento
+                const birthDate = new Date(patient.birthDate);
+                const today = new Date();
+                let age = today.getFullYear() - birthDate.getFullYear();
+                const monthDiff = today.getMonth() - birthDate.getMonth();
+                if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())) {
+                    age--;
+                }
+                
+                document.getElementById('historyPatientInfoName').textContent = patient.name;
+                document.getElementById('historyPatientInfoAge').textContent = `${age} años`;
+                document.getElementById('historyPatientInfoStratum').textContent = patient.stratum;
+                document.getElementById('historyPatientInfo').style.display = 'block';
+            } else {
+                alert('Paciente no encontrado. Verifique el número de documento.');
+                document.getElementById('historyPatientInfo').style.display = 'none';
+            }
+        }
+        
+        // Cargar datos del médico al ingresar código
+        function loadDoctorData() {
+            const doctorCode = document.getElementById('doctorCodeSearch').value;
+            const doctor = doctors.find(d => d.code === doctorCode);
+            
+            if (doctor) {
+                document.getElementById('doctorInfoName').textContent = doctor.name;
+                document.getElementById('doctorInfoSpecialty').textContent = doctor.specialty;
+                document.getElementById('doctorInfoEmail').textContent = doctor.email;
+                document.getElementById('doctorInfo').style.display = 'block';
+            } else {
+                alert('Médico no encontrado. Verifique el código.');
+                document.getElementById('doctorInfo').style.display = 'none';
+            }
+        }
+        
+        // Renderizar tablas
+        function renderPatientsTable() {
+            const tableBody = document.querySelector('#patientsTable tbody');
+            tableBody.innerHTML = '';
+            
+            patients.forEach(patient => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${patient.name}</td>
+                    <td>${patient.document}</td>
+                    <td>${patient.email}</td>
+                    <td>${patient.phone}</td>
+                    <td>${patient.stratum}</td>
+                    <td>
+                        <button class="action-btn" onclick="editPatient(${patient.id})">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                        <button class="action-btn" onclick="deletePatient(${patient.id})">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </td>
+                `;
+                tableBody.appendChild(row);
+            });
+            
+            document.getElementById('totalPatients').textContent = patients.length;
+        }
+        
+        function renderDoctorsTable() {
+            const tableBody = document.querySelector('#doctorsTable tbody');
+            tableBody.innerHTML = '';
+            
+            doctors.forEach(doctor => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${doctor.name}</td>
+                    <td>${doctor.document}</td>
+                    <td>${doctor.specialty}</td>
+                    <td>${doctor.code}</td>
+                    <td>${doctor.email}</td>
+                    <td>
+                        <button class="action-btn" onclick="editDoctor(${doctor.id})">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                        <button class="action-btn" onclick="deleteDoctor(${doctor.id})">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </td>
+                `;
+                tableBody.appendChild(row);
+            });
+            
+            document.getElementById('totalDoctors').textContent = doctors.length;
+        }
+        
+        function renderNursesTable() {
+            const tableBody = document.querySelector('#nursesTable tbody');
+            tableBody.innerHTML = '';
+            
+            nurses.forEach(nurse => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${nurse.name}</td>
+                    <td>${nurse.document}</td>
+                    <td>${nurse.code}</td>
+                    <td>${nurse.email}</td>
+                    <td>${nurse.shift}</td>
+                    <td>
+                        <button class="action-btn" onclick="editNurse(${nurse.id})">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                        <button class="action-btn" onclick="deleteNurse(${nurse.id})">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </td>
+                `;
+                tableBody.appendChild(row);
+            });
+            
+            document.getElementById('totalNurses').textContent = nurses.length;
+        }
+        
+        function renderAppointmentsTable() {
+            const tableBody = document.querySelector('#appointmentsTable tbody');
+            tableBody.innerHTML = '';
+            
+            appointments.forEach(appointment => {
+                const patient = patients.find(p => p.id === appointment.patientId);
+                const doctor = doctors.find(d => d.id === appointment.doctorId);
+                
+                if (patient && doctor) {
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>${appointment.date}</td>
+                        <td>${appointment.time}</td>
+                        <td>${patient.name}</td>
+                        <td>${doctor.name}</td>
+                        <td>${doctor.specialty}</td>
+                        <td>${appointment.location}</td>
+                        <td>
+                            <button class="action-btn" onclick="editAppointment(${appointment.id})">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="action-btn" onclick="deleteAppointment(${appointment.id})">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </td>
+                    `;
+                    tableBody.appendChild(row);
+                }
+            });
+        }
+        
+        function renderClinicalHistoryTable() {
+            const tableBody = document.querySelector('#clinicalHistoryTable tbody');
+            tableBody.innerHTML = '';
+            
+            clinicalHistories.forEach(history => {
+                const patient = patients.find(p => p.id === history.patientId);
+                const doctor = doctors.find(d => d.id === history.doctorId);
+                
+                if (patient && doctor) {
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>${history.date}</td>
+                        <td>${patient.name}</td>
+                        <td>${doctor.name}</td>
+                        <td>${history.reason}</td>
+                        <td>${history.diagnosis}</td>
+                        <td>
+                            <button class="action-btn" onclick="viewClinicalHistory(${history.id})">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                            <button class="action-btn" onclick="editClinicalHistory(${history.id})">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="action-btn" onclick="deleteClinicalHistory(${history.id})">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </td>
+                    `;
+                    tableBody.appendChild(row);
+                }
+            });
+            
+            document.getElementById('totalClinicalHistory').textContent = clinicalHistories.length;
+        }
+        
+        // Funciones de búsqueda
+        function searchPatients() {
+            const searchTerm = document.getElementById('searchPatient').value.toLowerCase();
+            const filteredPatients = patients.filter(patient => 
+                patient.name.toLowerCase().includes(searchTerm) ||
+                patient.document.includes(searchTerm) ||
+                patient.email.toLowerCase().includes(searchTerm)
+            );
+            
+            const tableBody = document.querySelector('#patientsTable tbody');
+            tableBody.innerHTML = '';
+            
+            filteredPatients.forEach(patient => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${patient.name}</td>
+                    <td>${patient.document}</td>
+                    <td>${patient.email}</td>
+                    <td>${patient.phone}</td>
+                    <td>${patient.stratum}</td>
+                    <td>
+                        <button class="action-btn" onclick="editPatient(${patient.id})">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                        <button class="action-btn" onclick="deletePatient(${patient.id})">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </td>
+                `;
+                tableBody.appendChild(row);
+            });
+        }
+        
+        function searchDoctors() {
+            const searchTerm = document.getElementById('searchDoctor').value.toLowerCase();
+            const filteredDoctors = doctors.filter(doctor => 
+                doctor.name.toLowerCase().includes(searchTerm) ||
+                doctor.document.includes(searchTerm) ||
+                doctor.specialty.toLowerCase().includes(searchTerm)
+            );
+            
+            const tableBody = document.querySelector('#doctorsTable tbody');
+            tableBody.innerHTML = '';
+            
+            filteredDoctors.forEach(doctor => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${doctor.name}</td>
+                    <td>${doctor.document}</td>
+                    <td>${doctor.specialty}</td>
+                    <td>${doctor.code}</td>
+                    <td>${doctor.email}</td>
+                    <td>
+                        <button class="action-btn" onclick="editDoctor(${doctor.id})">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                        <button class="action-btn" onclick="deleteDoctor(${doctor.id})">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </td>
+                `;
+                tableBody.appendChild(row);
+            });
+        }
+        
+        function searchNurses() {
+            const searchTerm = document.getElementById('searchNurse').value.toLowerCase();
+            const filteredNurses = nurses.filter(nurse => 
+                nurse.name.toLowerCase().includes(searchTerm) ||
+                nurse.document.includes(searchTerm) ||
+                nurse.code.toLowerCase().includes(searchTerm)
+            );
+            
+            const tableBody = document.querySelector('#nursesTable tbody');
+            tableBody.innerHTML = '';
+            
+            filteredNurses.forEach(nurse => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${nurse.name}</td>
+                    <td>${nurse.document}</td>
+                    <td>${nurse.code}</td>
+                    <td>${nurse.email}</td>
+                    <td>${nurse.shift}</td>
+                    <td>
+                        <button class="action-btn" onclick="editNurse(${nurse.id})">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                        <button class="action-btn" onclick="deleteNurse(${nurse.id})">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </td>
+                `;
+                tableBody.appendChild(row);
+            });
+        }
+        
+        function searchAppointments() {
+            const searchTerm = document.getElementById('searchAppointment').value.toLowerCase();
+            const filteredAppointments = appointments.filter(appointment => {
+                const patient = patients.find(p => p.id === appointment.patientId);
+                const doctor = doctors.find(d => d.id === appointment.doctorId);
+                
+                return (
+                    patient.name.toLowerCase().includes(searchTerm) ||
+                    doctor.name.toLowerCase().includes(searchTerm) ||
+                    appointment.date.includes(searchTerm)
+                );
+            });
+            
+            const tableBody = document.querySelector('#appointmentsTable tbody');
+            tableBody.innerHTML = '';
+            
+            filteredAppointments.forEach(appointment => {
+                const patient = patients.find(p => p.id === appointment.patientId);
+                const doctor = doctors.find(d => d.id === appointment.doctorId);
+                
+                if (patient && doctor) {
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>${appointment.date}</td>
+                        <td>${appointment.time}</td>
+                        <td>${patient.name}</td>
+                        <td>${doctor.name}</td>
+                        <td>${doctor.specialty}</td>
+                        <td>${appointment.location}</td>
+                        <td>
+                            <button class="action-btn" onclick="editAppointment(${appointment.id})">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="action-btn" onclick="deleteAppointment(${appointment.id})">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </td>
+                    `;
+                    tableBody.appendChild(row);
+                }
+            });
+        }
+        
+        function searchClinicalHistory() {
+            const searchTerm = document.getElementById('searchClinicalHistory').value.toLowerCase();
+            const filteredHistories = clinicalHistories.filter(history => {
+                const patient = patients.find(p => p.id === history.patientId);
+                const doctor = doctors.find(d => d.id === history.doctorId);
+                
+                return (
+                    patient.name.toLowerCase().includes(searchTerm) ||
+                    doctor.name.toLowerCase().includes(searchTerm) ||
+                    history.diagnosis.toLowerCase().includes(searchTerm)
+                );
+            });
+            
+            const tableBody = document.querySelector('#clinicalHistoryTable tbody');
+            tableBody.innerHTML = '';
+            
+            filteredHistories.forEach(history => {
+                const patient = patients.find(p => p.id === history.patientId);
+                const doctor = doctors.find(d => d.id === history.doctorId);
+                
+                if (patient && doctor) {
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>${history.date}</td>
+                        <td>${patient.name}</td>
+                        <td>${doctor.name}</td>
+                        <td>${history.reason}</td>
+                        <td>${history.diagnosis}</td>
+                        <td>
+                            <button class="action-btn" onclick="viewClinicalHistory(${history.id})">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                            <button class="action-btn" onclick="editClinicalHistory(${history.id})">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="action-btn" onclick="deleteClinicalHistory(${history.id})">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </td>
+                    `;
+                    tableBody.appendChild(row);
+                }
+            });
+        }
+        
+        // Formularios
+        document.getElementById('addPatientForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const newPatient = {
+                id: patients.length > 0 ? Math.max(...patients.map(p => p.id)) + 1 : 1,
+                name: document.getElementById('patientName').value,
+                document: document.getElementById('patientDocument').value,
+                email: document.getElementById('patientEmail').value,
+                phone: document.getElementById('patientPhone').value,
+                address: document.getElementById('patientAddress').value,
+                stratum: document.getElementById('patientStratum').value,
+                birthDate: "1980-01-01" // Valor por defecto, debería agregarse campo en el formulario
+            };
+            
+            patients.push(newPatient);
+            alert('Paciente registrado correctamente');
+            this.reset();
+            hidePatientForm();
+            renderPatientsTable();
+        });
+        
+        document.getElementById('addDoctorForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const newDoctor = {
+                id: doctors.length > 0 ? Math.max(...doctors.map(d => d.id)) + 1 : 1,
+                name: document.getElementById('doctorName').value,
+                document: document.getElementById('doctorDocument').value,
+                specialty: document.getElementById('doctorSpecialty').value,
+                code: document.getElementById('doctorCode').value,
+                email: document.getElementById('doctorEmail').value,
+                phone: document.getElementById('doctorPhone').value
+            };
+            
+            doctors.push(newDoctor);
+            alert('Médico registrado correctamente');
+            this.reset();
+            hideDoctorForm();
+            renderDoctorsTable();
+        });
+        
+        document.getElementById('addNurseForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const newNurse = {
+                id: nurses.length > 0 ? Math.max(...nurses.map(n => n.id)) + 1 : 1,
+                name: document.getElementById('nurseName').value,
+                document: document.getElementById('nurseDocument').value,
+                code: document.getElementById('nurseCode').value,
+                email: document.getElementById('nurseEmail').value,
+                phone: document.getElementById('nursePhone').value,
+                shift: document.getElementById('nurseShift').value
+            };
+            
+            nurses.push(newNurse);
+            alert('Enfermera registrada correctamente');
+            this.reset();
+            hideNurseForm();
+            renderNursesTable();
+        });
+        
+        document.getElementById('addAppointmentForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const patientDocument = document.getElementById('patientDocumentSearch').value;
+            const doctorCode = document.getElementById('doctorCodeSearch').value;
+            
+            const patient = patients.find(p => p.document === patientDocument);
+            const doctor = doctors.find(d => d.code === doctorCode);
+            
+            if (!patient) {
+                alert('Debe seleccionar un paciente válido');
+                return;
+            }
+            
+            if (!doctor) {
+                alert('Debe seleccionar un médico válido');
+                return;
+            }
+            
+            const newAppointment = {
+                id: appointments.length > 0 ? Math.max(...appointments.map(a => a.id)) + 1 : 1,
+                patientId: patient.id,
+                doctorId: doctor.id,
+                date: document.getElementById('appointmentDate').value,
+                time: document.getElementById('appointmentTime').value,
+                location: document.getElementById('appointmentLocation').value,
+                reason: document.getElementById('appointmentReason').value
+            };
+            
+            appointments.push(newAppointment);
+            alert('Cita programada correctamente');
+            this.reset();
+            document.getElementById('patientInfo').style.display = 'none';
+            document.getElementById('doctorInfo').style.display = 'none';
+            hideAppointmentForm();
+            renderAppointmentsTable();
+        });
+        
+        document.getElementById('addClinicalHistoryForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const patientDocument = document.getElementById('historyPatientDocument').value;
+            const doctorId = document.getElementById('historyDoctor').value;
+            
+            const patient = patients.find(p => p.document === patientDocument);
+            
+            if (!patient) {
+                alert('Debe seleccionar un paciente válido');
+                return;
+            }
+            
+            const newClinicalHistory = {
+                id: clinicalHistories.length > 0 ? Math.max(...clinicalHistories.map(h => h.id)) + 1 : 1,
+                patientId: patient.id,
+                doctorId: parseInt(doctorId),
+                date: document.getElementById('historyDate').value,
+                reason: document.getElementById('historyReason').value,
+                diagnosis: document.getElementById('historyDiagnosis').value,
+                treatment: document.getElementById('historyTreatment').value,
+                observations: document.getElementById('historyObservations').value
+            };
+            
+            clinicalHistories.push(newClinicalHistory);
+            alert('Historia clínica creada correctamente');
+            this.reset();
+            document.getElementById('historyPatientInfo').style.display = 'none';
+            hideClinicalHistoryForm();
+            renderClinicalHistoryTable();
+        });
+        
+        // Funciones de edición y eliminación (placeholder)
+        function editPatient(id) {
+            alert(`Editar paciente con ID: ${id} - Funcionalidad en desarrollo`);
+        }
+        
+        function deletePatient(id) {
+            if (confirm('¿Está seguro de eliminar este paciente?')) {
+                patients = patients.filter(p => p.id !== id);
+                renderPatientsTable();
+            }
+        }
+        
+        function editDoctor(id) {
+            alert(`Editar médico con ID: ${id} - Funcionalidad en desarrollo`);
+        }
+        
+        function deleteDoctor(id) {
+            if (confirm('¿Está seguro de eliminar este médico?')) {
+                doctors = doctors.filter(d => d.id !== id);
+                renderDoctorsTable();
+            }
+        }
+        
+        function editNurse(id) {
+            alert(`Editar enfermera con ID: ${id} - Funcionalidad en desarrollo`);
+        }
+        
+        function deleteNurse(id) {
+            if (confirm('¿Está seguro de eliminar esta enfermera?')) {
+                nurses = nurses.filter(n => n.id !== id);
+                renderNursesTable();
+            }
+        }
+        
+        function editAppointment(id) {
+            alert(`Editar cita con ID: ${id} - Funcionalidad en desarrollo`);
+        }
+        
+        function deleteAppointment(id) {
+            if (confirm('¿Está seguro de eliminar esta cita?')) {
+                appointments = appointments.filter(a => a.id !== id);
+                renderAppointmentsTable();
+            }
+        }
+        
+        function viewClinicalHistory(id) {
+            const history = clinicalHistories.find(h => h.id === id);
+            const patient = patients.find(p => p.id === history.patientId);
+            const doctor = doctors.find(d => d.id === history.doctorId);
+            
+            alert(`Historia Clínica #${history.id}\n\nPaciente: ${patient.name}\nMédico: ${doctor.name}\nFecha: ${history.date}\nMotivo: ${history.reason}\nDiagnóstico: ${history.diagnosis}\nTratamiento: ${history.treatment}\nObservaciones: ${history.observations}`);
+        }
+        
+        function editClinicalHistory(id) {
+            alert(`Editar historia clínica con ID: ${id} - Funcionalidad en desarrollo`);
+        }
+        
+        function deleteClinicalHistory(id) {
+            if (confirm('¿Está seguro de eliminar esta historia clínica?')) {
+                clinicalHistories = clinicalHistories.filter(h => h.id !== id);
+                renderClinicalHistoryTable();
+            }
+        }
+        
+        // Inicializar
+        document.addEventListener('DOMContentLoaded', function() {
+            renderPatientsTable();
+            renderDoctorsTable();
+            renderNursesTable();
+            renderAppointmentsTable();
+            renderClinicalHistoryTable();
+            
+            // Actualizar fecha
+            const ahora = new Date();
+            const opciones = { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' };
+            const fecha = ahora.toLocaleDateString('es-ES', opciones);
+            document.getElementById('fecha').textContent = fecha;
+        });
+    </script>
+</body>
+</html>
